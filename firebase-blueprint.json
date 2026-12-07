@@ -1,0 +1,159 @@
+{
+  "entities": {
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "Judge or legal user workspace settings and learned writing style guide.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning this workspace."
+        },
+        "courtName": {
+          "type": "string",
+          "description": "Court or bench display identifier."
+        },
+        "preferredModel": {
+          "type": "string",
+          "enum": ["gemini-4-hydrogen", "gemini-3.5-flash-lite", "gemini-3.8-flash"],
+          "description": "Preferred Gemini model ID."
+        },
+        "styleGuide": {
+          "type": "string",
+          "description": "Learned judicial writing style blueprint."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "courtName", "preferredModel", "styleGuide", "createdAt", "updatedAt"]
+    },
+    "LegalCase": {
+      "title": "LegalCase",
+      "description": "A court case workspace containing summary, ruling/judgment draft, and metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Case docket number or title."
+        },
+        "category": {
+          "type": "string",
+          "description": "Case category (e.g., Civil, Appeal, Ruling)."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Summarized pleadings, dates, arguments, and evidence."
+        },
+        "draft": {
+          "type": "string",
+          "description": "Drafted ruling or final judgment text."
+        },
+        "draftType": {
+          "type": "string",
+          "enum": ["ብይን", "ውሳኔ"],
+          "description": "Draft type: preliminary ruling or final judgment."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "title", "category", "summary", "draft", "draftType", "createdAt", "updatedAt"]
+    },
+    "CaseMessage": {
+      "title": "CaseMessage",
+      "description": "Legal consultation chat message within a case.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "bot"],
+          "description": "Message author role."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message body text."
+        },
+        "imageCount": {
+          "type": "integer",
+          "description": "Count of attached images analyzed with this message."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "role", "text", "imageCount", "createdAt"]
+    },
+    "StyleDoc": {
+      "title": "StyleDoc",
+      "description": "Uploaded reference legal document used to learn judicial writing style.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Document file name."
+        },
+        "content": {
+          "type": "string",
+          "description": "Document text content."
+        },
+        "charCount": {
+          "type": "integer",
+          "description": "Character length of the document content."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "name", "content", "charCount", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserWorkspace" },
+      "description": "User-owned workspace settings and style guide."
+    },
+    "/users/{userId}/cases/{caseId}": {
+      "schema": { "$ref": "#/entities/LegalCase" },
+      "description": "User-owned legal case files."
+    },
+    "/users/{userId}/cases/{caseId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/CaseMessage" },
+      "description": "Consultation chat messages belonging to a case."
+    },
+    "/users/{userId}/styleDocs/{docId}": {
+      "schema": { "$ref": "#/entities/StyleDoc" },
+      "description": "Reference style documents uploaded by the user."
+    }
+  }
+}

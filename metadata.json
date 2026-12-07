@@ -1,0 +1,6 @@
+{
+  "name": "ዘመናይ • Zemini",
+  "description": "Amharic legal consultation, case summary, and judicial ruling/judgment drafting AI assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
